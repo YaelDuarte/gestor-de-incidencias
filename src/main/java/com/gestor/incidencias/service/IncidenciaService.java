@@ -82,4 +82,14 @@ public class IncidenciaService {
 	private Incidencia buscarIncidenciaPorId(Long id) {
 		return incidenciaRepo.findById(id).orElseThrow( () -> new EntityNotFoundException()); 
 	}
+	
+	@Transactional(readOnly = true)
+	// Metodo para buscar incidencia por estado
+	public List<IncidenciaResponse> buscarPorEstado(String estado) {
+		Estado estadoABuscar =  Estado.valueOf( estado.toUpperCase());
+		List<Incidencia> incidenciaPorEstado = incidenciaRepo.findByEstado(estadoABuscar);
+		return incidenciaPorEstado.stream().map(incidenciaMap::toResponse).toList();
+	}
+	
+	
 }

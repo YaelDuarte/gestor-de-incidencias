@@ -3,9 +3,7 @@ package com.gestor.incidencias.controller;
 
 
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,13 +14,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gestor.incidencias.dto.ActualizarIncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaResponse;
-import com.gestor.incidencias.entitys.Incidencia;
 import com.gestor.incidencias.exception.GlobalExceptionHandler;
 import com.gestor.incidencias.service.IncidenciaService;
 
@@ -71,6 +67,12 @@ public class IncidenciaController {
 	public ResponseEntity<Void> eliminarIncidencia(@PathVariable Long id){
 		incidenciaS.eliminarIncidenciaPorId(id);
 		return ResponseEntity.noContent().build();
+	}
+	
+	@GetMapping("/estado/{estado}")
+	public ResponseEntity<List<IncidenciaResponse>> listarIncidenciasPorEstado(@PathVariable String estado){
+		List<IncidenciaResponse> listaIncidencias = incidenciaS.buscarPorEstado(estado);
+		return new ResponseEntity<>(listaIncidencias,HttpStatus.OK);
 	}
 	
 }

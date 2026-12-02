@@ -46,4 +46,15 @@ public class GlobalExceptionHandler {
 		
 		return new ResponseEntity<>(mapNotFound,HttpStatus.NOT_FOUND);
 	}
+	
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<Map<String, Object>> errorArgumentoIlegal(IllegalArgumentException ex){
+		Map<String,Object> mapException = new HashMap<>();
+		mapException.put("fechaError", LocalDateTime.now());
+		mapException.put("message", "Los datos enviados no son validos");
+		mapException.put("status", HttpStatus.BAD_REQUEST.value());
+		mapException.put("error", "Información sobre el estado, no es valida, favor de verificar");
+		
+		return new ResponseEntity<>(mapException,HttpStatus.BAD_REQUEST);
+	}
 }
