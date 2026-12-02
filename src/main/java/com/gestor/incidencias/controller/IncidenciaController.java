@@ -69,10 +69,17 @@ public class IncidenciaController {
 		return ResponseEntity.noContent().build();
 	}
 	
+	//Obtenemos las incidencias por estado
 	@GetMapping("/estado/{estado}")
 	public ResponseEntity<List<IncidenciaResponse>> listarIncidenciasPorEstado(@PathVariable String estado){
 		List<IncidenciaResponse> listaIncidencias = incidenciaS.buscarPorEstado(estado);
 		return new ResponseEntity<>(listaIncidencias,HttpStatus.OK);
+	}
+	
+	// Modificamos unicamente el estado de la incidencia
+	@PutMapping("/estado/{id}")
+	public ResponseEntity<IncidenciaResponse> modificarEstadoDeIncidencia(@PathVariable Long id, @Valid @RequestBody String actualizarEstado){
+		
 	}
 	
 }
