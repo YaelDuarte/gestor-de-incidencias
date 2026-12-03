@@ -57,4 +57,26 @@ public class GlobalExceptionHandler {
 		
 		return new ResponseEntity<>(mapException,HttpStatus.BAD_REQUEST);
 	}
+	
+	@ExceptionHandler(TransicionEstadoInvalidaException.class)
+	public ResponseEntity<Map<String, Object>> transicionInvalida(TransicionEstadoInvalidaException ex){
+		Map<String,Object> mapException = new HashMap<>();
+		mapException.put("fechaError", LocalDateTime.now());
+		mapException.put("message", ex.getMessage());
+		mapException.put("status", HttpStatus.BAD_REQUEST.value());
+		mapException.put("error", "Esta transicion, no se puede realizar, se salta pasos");
+		
+		return new ResponseEntity<>(mapException,HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(EstadoInvalidoException.class)
+	public ResponseEntity<Map<String, Object>> estadoInvalido(EstadoInvalidoException ex){
+		Map<String,Object> mapException = new HashMap<>();
+		mapException.put("fechaError", LocalDateTime.now());
+		mapException.put("message", ex.getMessage());
+		mapException.put("status", HttpStatus.BAD_REQUEST.value());
+		mapException.put("error", "Error, no existe ese estado, favor de validar");
+		
+		return new ResponseEntity<>(mapException,HttpStatus.BAD_REQUEST);
+	}
 }
