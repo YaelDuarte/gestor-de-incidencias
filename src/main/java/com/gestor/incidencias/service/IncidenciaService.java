@@ -92,4 +92,34 @@ public class IncidenciaService {
 	}
 	
 	
+	private boolean transicionPermitida(String estadoActual,String estadoNuevo) {
+		Estado estadoConvertido = Estado.valueOf(estadoActual);
+		Estado estadoNuevoConvertido = Estado.valueOf(estadoNuevo);
+		
+		switch(estadoConvertido) {
+			case PENDIENTE:
+				if (estadoNuevoConvertido == Estado.EN_PROCESO) {
+                    return true;
+                }
+                break;
+			case EN_PROCESO:
+				if (estadoNuevoConvertido == Estado.RESUELTO) {
+                    return true;
+                }
+                break;
+			case RESUELTO:
+				if (estadoNuevoConvertido == Estado.CERRADO) {
+                    return true;
+                }
+                break;
+			case CERRADO:
+				if (estadoNuevoConvertido == Estado.PENDIENTE) {
+                   return true;
+                }
+                break;
+			default:
+				return false;
+		}
+		return false;
+	}
 }
