@@ -2,9 +2,11 @@ package com.gestor.incidencias.mapper;
 
 import org.springframework.stereotype.Component;
 
+import com.gestor.incidencias.dto.ActualizarEstadoRequest;
 import com.gestor.incidencias.dto.ActualizarIncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaResponse;
+import com.gestor.incidencias.entitys.Estado;
 import com.gestor.incidencias.entitys.Incidencia;
 
 @Component
@@ -40,6 +42,11 @@ public class IncidenciaMapper {
 		incidencia.setTitulo(incidenciaEditar.getTitulo());
 		incidencia.setDescripcion(incidenciaEditar.getDescripcion());
 		
+		return incidencia;
+	}
+	
+	public Incidencia toEditarEstadoEntity(Estado incidenciaEstado,Incidencia incidencia) {
+		incidencia.setEstado(incidenciaEstado);
 		return incidencia;
 	}
 }

@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.gestor.incidencias.dto.ActualizarEstadoRequest;
 import com.gestor.incidencias.dto.ActualizarIncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaResponse;
@@ -77,8 +79,9 @@ public class IncidenciaController {
 	}
 	
 	// Modificamos unicamente el estado de la incidencia
-	@PutMapping("/estado/{id}")
-	public ResponseEntity<IncidenciaResponse> modificarEstadoDeIncidencia(@PathVariable Long id, @Valid @RequestBody String actualizarEstado){
+	@PatchMapping("/estado/{id}")
+	public ResponseEntity<IncidenciaResponse> modificarEstadoDeIncidencia(@PathVariable Long id, 
+			@Valid @RequestBody ActualizarEstadoRequest actualizarEstado){
 		
 	}
 	

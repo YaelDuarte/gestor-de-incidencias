@@ -1,16 +1,21 @@
 package com.gestor.incidencias.service;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.gestor.incidencias.dto.ActualizarEstadoRequest;
 import com.gestor.incidencias.dto.ActualizarIncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaResponse;
 import com.gestor.incidencias.entitys.Estado;
 import com.gestor.incidencias.entitys.Incidencia;
 import com.gestor.incidencias.entitys.Tipo;
+import com.gestor.incidencias.exception.EstadoInvalidoException;
+import com.gestor.incidencias.exception.TransicionEstadoInvalidaException;
 import com.gestor.incidencias.mapper.IncidenciaMapper;
 import com.gestor.incidencias.repository.IncidenciasRepository;
 import com.gestor.incidencias.repository.TiposRepositorys;
@@ -91,29 +96,42 @@ public class IncidenciaService {
 		return incidenciaPorEstado.stream().map(incidenciaMap::toResponse).toList();
 	}
 	
-	
-	private boolean transicionPermitida(String estadoActual,String estadoNuevo) {
-		Estado estadoConvertido = Estado.valueOf(estadoActual);
-		Estado estadoNuevoConvertido = Estado.valueOf(estadoNuevo);
+	@Transactional
+	public IncidenciaResponse modificarEstadoIncidencia(ActualizarEstadoRequest estado,Long id){
+		Incidencia incidenciaBuscada = buscarIncidenciaPorId(id);
+		boolean trancision = transicionPermitida(incidenciaBuscada.getEstado(), conversionEstado(estado.getEstado()));
+		Incidencia incidenciaNueva = null;
 		
-		switch(estadoConvertido) {
+		if(trancision) {
+			incidenciaNueva = incidenciaMap.toEditarEstadoEntity(conversionEstado(estado.getEstado()), incidenciaBuscada); 
+		}else {
+			throw new TransicionEstadoInvalidaException("Trancision de estado Invalido");
+		}
+		
+		return incidenciaMap.toResponse(incidenciaNueva);
+		
+	}
+	
+	private boolean transicionPermitida(Estado estadoActual,Estado estadoNuevo) {
+		
+		switch(estadoActual) {
 			case PENDIENTE:
-				if (estadoNuevoConvertido == Estado.EN_PROCESO) {
+				if (estadoNuevo == Estado.EN_PROCESO) {
                     return true;
                 }
                 break;
 			case EN_PROCESO:
-				if (estadoNuevoConvertido == Estado.RESUELTO) {
+				if (estadoNuevo == Estado.RESUELTO) {
                     return true;
                 }
                 break;
 			case RESUELTO:
-				if (estadoNuevoConvertido == Estado.CERRADO) {
+				if (estadoNuevo == Estado.CERRADO) {
                     return true;
                 }
                 break;
 			case CERRADO:
-				if (estadoNuevoConvertido == Estado.PENDIENTE) {
+				if (estadoNuevo == Estado.PENDIENTE) {
                    return true;
                 }
                 break;
@@ -121,5 +139,14 @@ public class IncidenciaService {
 				return false;
 		}
 		return false;
+	}
+	
+	private Estado conversionEstado (String estado) {
+		try {
+			return Estado.valueOf(estado.toUpperCase());
+		}catch(IllegalArgumentException e) {
+			throw new IllegalArgumentException("El dato no existe");
+		}
+		
 	}
 }
