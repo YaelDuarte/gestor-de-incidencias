@@ -99,17 +99,16 @@ public class IncidenciaService {
 	@Transactional
 	public IncidenciaResponse modificarEstadoIncidencia(ActualizarEstadoRequest estado,Long id){
 		Incidencia incidenciaBuscada = buscarIncidenciaPorId(id);
-		boolean trancision = transicionPermitida(incidenciaBuscada.getEstado(), conversionEstado(estado.getEstado()));
-		Incidencia incidenciaNueva = null;
+		Estado estadoNuevo = conversionEstado(estado.getEstado());
+		boolean trancision = transicionPermitida(incidenciaBuscada.getEstado(), estadoNuevo);
 		
-		if(trancision) {
-			incidenciaNueva = incidenciaMap.toEditarEstadoEntity(conversionEstado(estado.getEstado()), incidenciaBuscada); 
+		if(!trancision) {
+			throw new TransicionEstadoInvalidaException("Transicion de estado Invalido");
 		}else {
-			throw new TransicionEstadoInvalidaException("Trancision de estado Invalido");
+			incidenciaMap.toEditarEstadoEntity(estadoNuevo, incidenciaBuscada);
 		}
 		
-		return incidenciaMap.toResponse(incidenciaNueva);
-		
+		return incidenciaMap.toResponse(incidenciaBuscada);
 	}
 	
 	private boolean transicionPermitida(Estado estadoActual,Estado estadoNuevo) {
@@ -145,7 +144,7 @@ public class IncidenciaService {
 		try {
 			return Estado.valueOf(estado.toUpperCase());
 		}catch(IllegalArgumentException e) {
-			throw new IllegalArgumentException("El dato no existe");
+			throw new EstadoInvalidoException("Trancision de estado NO PERMITIDO");
 		}
 		
 	}
