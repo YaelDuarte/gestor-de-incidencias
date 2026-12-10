@@ -82,7 +82,8 @@ public class IncidenciaController {
 	@PatchMapping("/estado/{id}")
 	public ResponseEntity<IncidenciaResponse> modificarEstadoDeIncidencia(@PathVariable Long id, 
 			@Valid @RequestBody ActualizarEstadoRequest actualizarEstado){
-		
+		IncidenciaResponse incidenciaRespuesta = incidenciaS.modificarEstadoIncidencia(actualizarEstado, id);
+		return new ResponseEntity<>(incidenciaRespuesta,HttpStatus.OK);
 	}
 	
 }
