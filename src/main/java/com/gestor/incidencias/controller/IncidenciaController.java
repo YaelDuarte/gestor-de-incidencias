@@ -5,6 +5,9 @@ package com.gestor.incidencias.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -85,5 +88,14 @@ public class IncidenciaController {
 		IncidenciaResponse incidenciaRespuesta = incidenciaS.modificarEstadoIncidencia(actualizarEstado, id);
 		return new ResponseEntity<>(incidenciaRespuesta,HttpStatus.OK);
 	}
+	
+	// Obtenemos la lista mediante la paginacion
+	@GetMapping("/paginadas")
+	public ResponseEntity<Page<IncidenciaResponse>> listarIncidenciasPaginas(
+			@PageableDefault(page = 0, size = 5) Pageable paginacion ){
+		Page<IncidenciaResponse> listaIncidencias = incidenciaS.listarIncidenciasPaginadas(paginacion);
+		return new ResponseEntity<Page<IncidenciaResponse>>(listaIncidencias,HttpStatus.OK);
+	}
+	
 	
 }
