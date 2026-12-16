@@ -12,7 +12,7 @@ public class IncidenciaSpecification {
 
 	public static Specification<Incidencia> contieneTitulo(String titulo){
 		return (root,query,cb) -> {
-			if(titulo.trim() == null || titulo.isBlank()) {
+			if(titulo == null || titulo.isBlank()) {
 				return null;
 			}
 			
@@ -73,5 +73,14 @@ public class IncidenciaSpecification {
 			// Filtrar entre una fecha inferior y superior, la fecha inicio y fin.
 			return cb.between(root.get("fechaCreacion"), fechaInicio, fechaFinal);
 		};
+	}
+	
+	// Metodo para crear la busqueda dinamica para los filtros
+	public static Specification<Incidencia> consultaDinamica(String titulo, String estado,Long tipoId, LocalDateTime fechaInicio,
+			LocalDateTime fechaFinal){
+		Specification<Incidencia> especificacion = Specification.unrestricted();
+		
+		return especificacion.and(contieneTitulo(titulo)).and(contieneEstado(estado))
+				.and(contieneTipo(tipoId)).and(rangoFechas(fechaInicio, fechaFinal));
 	}
 }

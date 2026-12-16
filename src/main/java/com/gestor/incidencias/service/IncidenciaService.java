@@ -7,6 +7,7 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +23,7 @@ import com.gestor.incidencias.exception.TransicionEstadoInvalidaException;
 import com.gestor.incidencias.mapper.IncidenciaMapper;
 import com.gestor.incidencias.repository.IncidenciasRepository;
 import com.gestor.incidencias.repository.TiposRepositorys;
+import com.gestor.incidencias.specification.IncidenciaSpecification;
 
 import jakarta.persistence.EntityNotFoundException;
 
@@ -124,8 +126,29 @@ public class IncidenciaService {
 	}
 	
 	
-	
-	
+	// Realizamos las validaciones de lo que se mande por filtro para construir el query y retornar las incidencias encontradas
+	public Page<IncidenciaResponse> busquedaPorFiltros(String titulo, String estado,Long tipoId,LocalDateTime fechaInicio,
+		    LocalDateTime fechaFinal,Pageable pageable){
+		
+		// Validamos el rango de fechas
+		if(fechaInicio != null && fechaFinal != null && fechaInicio.isAfter(fechaFinal)) {
+			throw new IllegalArgumentException("La fecha inicial no puede ser posterior a la fecha final");
+		}
+		
+		// Validamos que el tipo exista
+		if(tipoId != null) {
+			if(!tipoRepo.existsById(tipoId)) {
+				throw new EntityNotFoundException();
+			}
+		}
+		
+		// Creamos el Page para que nos retorne una lista con las incidencias encontradas
+		Page<Incidencia> listaIncidenciasFiltros = incidenciaRepo.findAll(IncidenciaSpecification.consultaDinamica
+				(titulo, estado, tipoId, fechaInicio, fechaFinal), pageable);
+		
+		// Regresamos una "lista" paginada pero de incidenciaResponse
+		return listaIncidenciasFiltros.map(incidenciaMap::toResponse);
+	}
 	
 	
 	
