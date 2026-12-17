@@ -53,7 +53,7 @@ public class GlobalExceptionHandler {
 		mapException.put("fechaError", LocalDateTime.now());
 		mapException.put("message", "Los datos enviados no son validos");
 		mapException.put("status", HttpStatus.BAD_REQUEST.value());
-		mapException.put("error", "Información sobre el estado, no es valida, favor de verificar");
+		mapException.put("error", ex.getMessage());
 		
 		return new ResponseEntity<>(mapException,HttpStatus.BAD_REQUEST);
 	}
