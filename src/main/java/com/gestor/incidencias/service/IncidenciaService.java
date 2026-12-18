@@ -127,6 +127,7 @@ public class IncidenciaService {
 	
 	
 	// Realizamos las validaciones de lo que se mande por filtro para construir el query y retornar las incidencias encontradas
+	@Transactional(readOnly = true)
 	public Page<IncidenciaResponse> busquedaPorFiltros(String titulo, String estado,Long tipoId,LocalDateTime fechaInicio,
 		    LocalDateTime fechaFinal,Pageable pageable){
 		
