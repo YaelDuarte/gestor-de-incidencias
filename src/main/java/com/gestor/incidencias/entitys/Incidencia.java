@@ -31,7 +31,17 @@ public class Incidencia {
 	private String descripcion;
 	private LocalDateTime fechaCreacion;
 
+	// Agregamos atributos para saber si esta eliminada o no
+	private boolean estaEliminada = false;
 	
+	public boolean isEstaEliminada() {
+		return estaEliminada;
+	}
+
+	public void setEstaEliminada(boolean estaEliminada) {
+		this.estaEliminada = estaEliminada;
+	}
+
 	// CONSTRUCTOR VACIO PARA GENERAR EL OBJETO
 	public Incidencia() {
 	}

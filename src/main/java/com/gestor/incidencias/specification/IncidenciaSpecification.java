@@ -78,9 +78,21 @@ public class IncidenciaSpecification {
 	// Metodo para crear la busqueda dinamica para los filtros
 	public static Specification<Incidencia> consultaDinamica(String titulo, String estado,Long tipoId, LocalDateTime fechaInicio,
 			LocalDateTime fechaFinal){
-		Specification<Incidencia> especificacion = Specification.unrestricted();
 		
-		return especificacion.and(contieneTitulo(titulo)).and(contieneEstado(estado))
+		return noEliminadas().and(contieneTitulo(titulo)).and(contieneEstado(estado))
 				.and(contieneTipo(tipoId)).and(rangoFechas(fechaInicio, fechaFinal));
+	}
+	
+	
+	// Metodo para filtrar las incidencias no eliminadas logicamente
+	public static Specification<Incidencia> noEliminadas(){
+		return(root,query,cb) ->
+			cb.isFalse(root.get("estaEliminada"));
+		
+	}
+	
+	// Metodo que combina specification con la busqueda por estado
+	public static Specification<Incidencia> busquedaPorEstado(String estado){
+		return noEliminadas().and(contieneEstado(estado));
 	}
 }
