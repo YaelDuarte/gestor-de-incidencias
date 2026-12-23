@@ -67,7 +67,8 @@ public class IncidenciaService {
 	// Listamos todas las incidencias que se han creado hasta la fecha
 	@Transactional(readOnly = true)
 	public List<IncidenciaResponse> findAll(){
-		return incidenciaRepo.findAll().stream().map(incidenciaMap::toResponse).toList();
+		return incidenciaRepo.findAll(IncidenciaSpecification.noEliminadas()).stream().map(incidenciaMap::toResponse).toList();
+		//return incidenciaRepo.findAll().stream().map(incidenciaMap::toResponse).toList(); 
 	}
 	
 	// Buscamos la incidenci a actualizar y posterior actualizamos y devolvemos esa misma incidencia
@@ -96,9 +97,9 @@ public class IncidenciaService {
 	@Transactional(readOnly = true)
 	// Metodo para buscar incidencia por estado
 	public List<IncidenciaResponse> buscarPorEstado(String estado) {
-		Estado estadoABuscar =  Estado.valueOf( estado.toUpperCase());
-		List<Incidencia> incidenciaPorEstado = incidenciaRepo.findByEstado(estadoABuscar);
-		return incidenciaPorEstado.stream().map(incidenciaMap::toResponse).toList();
+		List<Incidencia> incidenciasPorEstado = incidenciaRepo.findAll(IncidenciaSpecification.busquedaPorEstado(estado));
+		//List<Incidencia> incidenciaPorEstado = incidenciaRepo.findByEstado(estadoABuscar);
+		return incidenciasPorEstado.stream().map(incidenciaMap::toResponse).toList();
 	}
 	
 	@Transactional
@@ -117,12 +118,11 @@ public class IncidenciaService {
 	}
 	
 	
+	// Listamos las incidencias de manera paginada
 	public Page<IncidenciaResponse> listarIncidenciasPaginadas(Pageable pageable){
-		
-		Page<Incidencia> listaIncidencias = incidenciaRepo.findAll(pageable);
-		Page<IncidenciaResponse> listaConvertida = listaIncidencias.map(incidenciaMap::toResponse);
-		
-		return listaConvertida;
+		Page<Incidencia> listaIncidencias = incidenciaRepo.findAll(IncidenciaSpecification.noEliminadas(),pageable);
+		//Page<IncidenciaResponse> listaConvertida = listaIncidencias.map(incidenciaMap::toResponse);
+		return listaIncidencias.map(incidenciaMap::toResponse);
 	}
 	
 	
