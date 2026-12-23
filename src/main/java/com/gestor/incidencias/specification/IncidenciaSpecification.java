@@ -95,4 +95,12 @@ public class IncidenciaSpecification {
 	public static Specification<Incidencia> busquedaPorEstado(String estado){
 		return noEliminadas().and(contieneEstado(estado));
 	}
+	
+	// Metodo usando Specfication para la busqueda mediante le id
+	public static Specification<Incidencia> busquedaPorId(Long id){
+		return (root,query,cb) ->{
+			return cb.equal(root.get("id"), id);
+		};
+	}
+	
 }

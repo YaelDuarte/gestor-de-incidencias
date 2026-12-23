@@ -91,7 +91,11 @@ public class IncidenciaService {
 	
 	
 	private Incidencia buscarIncidenciaPorId(Long id) {
-		return incidenciaRepo.findById(id).orElseThrow( () -> new EntityNotFoundException()); 
+		Specification<Incidencia> specific = Specification.where(IncidenciaSpecification.noEliminadas())
+				.and(IncidenciaSpecification.busquedaPorId(id));
+		
+		//return incidenciaRepo.findById(id).orElseThrow( () -> new EntityNotFoundException()); 
+		return incidenciaRepo.findOne(specific).orElseThrow( () -> new EntityNotFoundException());
 	}
 	
 	@Transactional(readOnly = true)
