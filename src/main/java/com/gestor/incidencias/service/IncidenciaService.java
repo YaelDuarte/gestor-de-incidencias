@@ -86,7 +86,7 @@ public class IncidenciaService {
 	@Transactional
 	public void eliminarIncidenciaPorId(Long id) {
 		Incidencia incidencia = buscarIncidenciaPorId(id);
-		incidenciaRepo.delete(incidencia);
+			incidencia.setEstaEliminada(true);
 	}
 	
 	
