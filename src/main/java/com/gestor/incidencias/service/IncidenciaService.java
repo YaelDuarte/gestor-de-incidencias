@@ -18,6 +18,7 @@ import com.gestor.incidencias.dto.IncidenciaResponse;
 import com.gestor.incidencias.entitys.Estado;
 import com.gestor.incidencias.entitys.Incidencia;
 import com.gestor.incidencias.entitys.Tipo;
+import com.gestor.incidencias.exception.ConflictoDatosException;
 import com.gestor.incidencias.exception.EstadoInvalidoException;
 import com.gestor.incidencias.exception.TransicionEstadoInvalidaException;
 import com.gestor.incidencias.mapper.IncidenciaMapper;
@@ -193,5 +194,11 @@ public class IncidenciaService {
 			throw new EstadoInvalidoException("Trancision de estado NO PERMITIDO");
 		}
 		
+	}
+	
+	// Metod privado para la busqueda de las incidencias eliminadas y no eliminadas
+	private Incidencia buscarPorIdSinFiltro(Long id) {
+		Specification<Incidencia> specificInc = IncidenciaSpecification.busquedaPorId(id);
+		return incidenciaRepo.findOne(specificInc).orElseThrow( () -> new EntityNotFoundException());
 	}
 }

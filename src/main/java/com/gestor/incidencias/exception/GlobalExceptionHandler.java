@@ -79,4 +79,15 @@ public class GlobalExceptionHandler {
 		
 		return new ResponseEntity<>(mapException,HttpStatus.BAD_REQUEST);
 	}
+	
+	@ExceptionHandler(ConflictoDatosException.class)
+	public ResponseEntity<Map<String,Object>> conlflictoDatos(ConflictoDatosException ex){
+		Map<String,Object> mapException = new HashMap<>();
+		mapException.put("fechaError", LocalDateTime.now());
+		mapException.put("message", ex.getMessage());
+		mapException.put("status", HttpStatus.CONFLICT.value());
+		mapException.put("error", "Hay un conflicto en los datos, favor de verificar");
+		
+		return new ResponseEntity<>(mapException,HttpStatus.CONFLICT);
+	}
 }
