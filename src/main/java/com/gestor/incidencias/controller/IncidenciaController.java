@@ -114,4 +114,11 @@ public class IncidenciaController {
 		
 		return new ResponseEntity<Page<IncidenciaResponse>> (listaBusquedaPorFiltros,HttpStatus.OK);
 	}
+	
+	// Endpoint para la recuperacion de alguna incidencia eliminada
+	@PatchMapping("/{id}/restaurar")
+	public ResponseEntity<IncidenciaResponse> recuperarIncidencia(@PathVariable Long id){
+		IncidenciaResponse recuperarIncidencia = incidenciaS.restaurarIncidencia(id);
+		return new ResponseEntity<>(recuperarIncidencia,HttpStatus.OK);
+	}
 }

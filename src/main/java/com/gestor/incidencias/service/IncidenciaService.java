@@ -156,7 +156,20 @@ public class IncidenciaService {
 		return listaIncidenciasFiltros.map(incidenciaMap::toResponse);
 	}
 	
-	
+	// Funcion para poder recuperar una incidencia ELIMINADA logicamente 
+	@Transactional
+	public IncidenciaResponse restaurarIncidencia(Long id) {
+		
+		Incidencia incidenciaEncontrada = buscarPorIdSinFiltro(id);
+		
+		if(incidenciaEncontrada.isEstaEliminada()) {
+			incidenciaEncontrada.setEstaEliminada(false);
+		}else {
+			throw new ConflictoDatosException("La incidencia no se encuentra eliminada");
+		}
+		
+		return incidenciaMap.toResponse(incidenciaEncontrada);
+	}
 	
 	private boolean transicionPermitida(Estado estadoActual,Estado estadoNuevo) {
 		
