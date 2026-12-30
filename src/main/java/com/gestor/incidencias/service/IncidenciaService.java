@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.gestor.incidencias.dto.ActualizarEstadoRequest;
 import com.gestor.incidencias.dto.ActualizarIncidenciaRequest;
+import com.gestor.incidencias.dto.EstadisticaEstadoResponse;
 import com.gestor.incidencias.dto.IncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaResponse;
 import com.gestor.incidencias.entitys.Estado;
@@ -169,6 +170,12 @@ public class IncidenciaService {
 		}
 		
 		return incidenciaMap.toResponse(incidenciaEncontrada);
+	}
+	
+	// Metodo para retornar las estadisticas por estado
+	@Transactional(readOnly = true)
+	public List<EstadisticaEstadoResponse> estadisticasPorEstado(){
+		return incidenciaRepo.listarEstadisticas();
 	}
 	
 	private boolean transicionPermitida(Estado estadoActual,Estado estadoNuevo) {

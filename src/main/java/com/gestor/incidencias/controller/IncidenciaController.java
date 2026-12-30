@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.gestor.incidencias.dto.ActualizarEstadoRequest;
 import com.gestor.incidencias.dto.ActualizarIncidenciaRequest;
+import com.gestor.incidencias.dto.EstadisticaEstadoResponse;
 import com.gestor.incidencias.dto.IncidenciaRequest;
 import com.gestor.incidencias.dto.IncidenciaResponse;
 import com.gestor.incidencias.exception.GlobalExceptionHandler;
@@ -120,4 +121,12 @@ public class IncidenciaController {
 		IncidenciaResponse recuperarIncidencia = incidenciaS.restaurarIncidencia(id);
 		return new ResponseEntity<>(recuperarIncidencia,HttpStatus.OK);
 	}
+	
+	// Endpoint para retornar las estadisticas de las incidencias por estado
+	@GetMapping("/estadisticas/estados")
+	public ResponseEntity<List<EstadisticaEstadoResponse>> estadisticasPorEstado(){
+		List<EstadisticaEstadoResponse> listaDeEstadisticas = incidenciaS.estadisticasPorEstado();
+		return new ResponseEntity<>(listaDeEstadisticas , HttpStatus.OK);
+	}
+	
 }

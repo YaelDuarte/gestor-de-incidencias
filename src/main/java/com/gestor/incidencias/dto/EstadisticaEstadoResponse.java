@@ -8,6 +8,11 @@ public class EstadisticaEstadoResponse {
 	private Estado estado;
 	private Long cantidadDeIncidencias;
 	
+	public EstadisticaEstadoResponse(Estado estado, Long cantidadDeIncidencias) {
+		this.cantidadDeIncidencias = cantidadDeIncidencias;
+		this.estado = estado;
+	}
+	
 	public Estado getEstado() {
 		return estado;
 	}
