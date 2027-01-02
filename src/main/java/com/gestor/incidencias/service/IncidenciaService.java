@@ -1,7 +1,6 @@
 package com.gestor.incidencias.service;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 
 
@@ -178,6 +177,16 @@ public class IncidenciaService {
 		return incidenciaRepo.listarEstadisticas();
 	}
 	
+	// Metodo para traer UNICAMENTE las incidencias ELIMINADAS
+	@Transactional(readOnly = true)
+	public Page<IncidenciaResponse> listarInicdenciasEliminadas(Pageable pageable){
+		// Creamos nuestra lista Page con las incidencias y las traemos con el metodo
+		Page<Incidencia> incidenciasEliminadas = incidenciaRepo.findAll(IncidenciaSpecification.soloEliminada(), pageable);
+		// Las convertimos al response en el map
+		return incidenciasEliminadas.map(incidenciaMap::toResponse);
+	}
+	
+	// SWITCH para revisar que el cambio de estado este permitido
 	private boolean transicionPermitida(Estado estadoActual,Estado estadoNuevo) {
 		
 		switch(estadoActual) {
@@ -207,6 +216,8 @@ public class IncidenciaService {
 		return false;
 	}
 	
+	
+	// Metodo privado que usamos para convertir el String a un ESTADO del ENUM
 	private Estado conversionEstado (String estado) {
 		try {
 			return Estado.valueOf(estado.toUpperCase());
@@ -218,6 +229,7 @@ public class IncidenciaService {
 	
 	// Metod privado para la busqueda de las incidencias eliminadas y no eliminadas
 	private Incidencia buscarPorIdSinFiltro(Long id) {
+		// Declaramos nuestro objectos Specification asi como el metodo creado
 		Specification<Incidencia> specificInc = IncidenciaSpecification.busquedaPorId(id);
 		return incidenciaRepo.findOne(specificInc).orElseThrow( () -> new EntityNotFoundException());
 	}

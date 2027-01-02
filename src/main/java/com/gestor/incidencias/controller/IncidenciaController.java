@@ -129,4 +129,10 @@ public class IncidenciaController {
 		return new ResponseEntity<>(listaDeEstadisticas , HttpStatus.OK);
 	}
 	
+	// Creamos un edpoint para poder visualizar y traer las incidencias eliminadas
+	@GetMapping("/visualizar/eliminadas")
+	public ResponseEntity<Page<IncidenciaResponse>> listarIncidenciasEliminadas(@PageableDefault(page = 0, size = 5) Pageable paginacion){
+		Page<IncidenciaResponse> listaIncidenciasEliminadas = incidenciaS.listarInicdenciasEliminadas(paginacion);
+		return new ResponseEntity<>(listaIncidenciasEliminadas,HttpStatus.OK);
+	}
 }

@@ -103,4 +103,9 @@ public class IncidenciaSpecification {
 		};
 	}
 	
+	// Metodo para consultar las incidencias que UNICAMENTE han sido ELIMINADAS
+	public static Specification<Incidencia> soloEliminada(){
+		return(root,query,cb) ->
+			cb.isTrue(root.get("estaEliminada"));
+	}
 }
