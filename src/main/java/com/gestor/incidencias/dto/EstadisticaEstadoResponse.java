@@ -8,6 +8,7 @@ public class EstadisticaEstadoResponse {
 	private Estado estado;
 	private Long cantidadDeIncidencias;
 	
+	// El contructor es necesario para la construccion con el QUERY
 	public EstadisticaEstadoResponse(Estado estado, Long cantidadDeIncidencias) {
 		this.cantidadDeIncidencias = cantidadDeIncidencias;
 		this.estado = estado;

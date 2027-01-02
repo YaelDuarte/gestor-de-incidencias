@@ -14,6 +14,11 @@ public interface IncidenciasRepository extends JpaRepository<Incidencia, Long>,J
 
 	List<Incidencia> findByEstado(Estado estado);
 	
+	/*
+	 * Creamos el query para JPQL, usando el objecto incidencia que para el query se llamara i
+	 * y como vemos se invoca con el SELECT new y obligatoriamente poniendo el package donde esta 
+	 * el DTO
+	 */
 	@Query("""
 		    SELECT new com.gestor.incidencias.dto.EstadisticaEstadoResponse(
 		        i.estado,

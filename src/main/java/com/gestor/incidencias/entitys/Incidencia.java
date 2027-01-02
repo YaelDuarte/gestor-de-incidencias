@@ -1,7 +1,6 @@
 package com.gestor.incidencias.entitys;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
